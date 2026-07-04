@@ -1,0 +1,209 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bandar ❤️ Khargosh</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    text-align:center;
+}
+
+.container{
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:25px;
+    max-width:650px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    z-index:10;
+}
+
+h1{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+p{
+    color:#444;
+    font-size:18px;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+input[type="date"]{
+    padding:12px;
+    border:2px solid #ff4081;
+    border-radius:10px;
+    font-size:16px;
+    margin:15px 0;
+}
+
+button{
+    padding:14px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{
+    background:#4CAF50;
+    color:white;
+}
+
+.no{
+    background:#ff4081;
+    color:white;
+    position:fixed;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 8s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🐵 Bandar ❤️ Khargosh 🐰</h1>
+
+    <p>
+        Dear Khargosh,<br><br>
+        You make my days brighter and my heart happier. ❤️<br>
+        I have an important question for you...
+    </p>
+
+    <h2>🌹 Will You Go On A Date With Me? 🌹</h2>
+
+    <br>
+
+    <h3>📅 Choose Our Date</h3>
+
+    <input type="date" id="datePicker">
+
+    <br><br>
+
+    <button class="yes" onclick="accepted()">Yes ❤️</button>
+</div>
+
+<button class="no" id="noBtn">No 😜</button>
+
+<script>
+
+function accepted(){
+
+    const date =
+        document.getElementById("datePicker").value;
+
+    if(!date){
+        alert("Please choose a date first ❤️");
+        return;
+    }
+
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        color:white;
+        background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    ">
+        <h1 style="font-size:70px;">🎉 YAY! 🎉</h1>
+
+        <h2>Khargosh said YES! ❤️</h2>
+
+        <h2>📅 Our Date: ${date}</h2>
+
+        <h2>🐵 Bandar is super excited! 🐰</h2>
+
+        <h1>🌹 Date Confirmed 🌹</h1>
+    </div>`;
+}
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+
+    const maxX =
+        window.innerWidth - noBtn.offsetWidth;
+
+    const maxY =
+        window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.left =
+        Math.random() * maxX + "px";
+
+    noBtn.style.top =
+        Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+moveButton();
+
+function createHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (20 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
+</html>
+```
